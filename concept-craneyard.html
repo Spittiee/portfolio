@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craneyard | Concept | Jarne Spitaels</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#151515"><style>html{background:#151515}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
+<title>Craneyard | Concept | Jarne Spitaels</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#151515"><style>html{background:#151515}</style><script>try{if(sessionStorage.getItem('qn')){document.documentElement.classList.add('qn');sessionStorage.removeItem('qn')}}catch(e){}</script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
 <meta name="claude:search" content="Persoonlijke portfoliowebsite van een marketing- en communicatiespecialist uit Gent. Bezoekers scrollen door een opvallende hero met portret en grote naam, expertise, gestapelde projectkaarten met websitescreenshots, LinkedIn-posts, passies, een tijdlijn en contact. Donker antraciet met koraalrode accenten en grote, smalle hoofdletters, zoals een Framer- of Dribbble-portfolio template.">
 <meta name="description" content="Jarne Spitaels, marketing- en communicatiespecialist uit Gent. Websites, social media, branding, projectmanagement en klantcontact.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1575,6 +1575,8 @@ if(cu)addEventListener('mousemove',e=>{if(e.target.closest('[data-cur]'))cu.clas
 if(window.LANG==='en')document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!/\.html(#|$)/.test(h)||/^https?:/.test(h))return;const u=new URL(h,location.href);u.searchParams.set('lang','en');a.setAttribute('href',u.pathname.split('/').pop()+u.search+u.hash)});
 })();
 </script>
+<script>/* paginawissel */(()=>{document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname)||(u.pathname===location.pathname&&u.hash))return;if(u.pathname===location.pathname&&u.search===location.search)return;e.preventDefault();try{sessionStorage.setItem('qn','1')}catch(_){}document.body.classList.add('pgout');setTimeout(()=>{location.href=u.href},170)});addEventListener('pageshow',ev=>{if(ev.persisted)document.body.classList.remove('pgout')})})();</script>
+
 
 <style>
 /* ===== gestructureerd fase-overzicht ===== */
@@ -1640,13 +1642,15 @@ h1,h2,h3,.ph-t,.ph-t span,.chap-t,.chap-t span,.cxh-n,.wt-h,.wt-h span,.reel-tit
 .pgh .topobg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 60%,transparent);opacity:.9}
 .pgh>.wrap{position:relative;z-index:3}
 
-/* soepele paginawissel */
+
+/* soepele paginawissel v2 */
 html{background:#151515}
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
-nav{view-transition-name:mainnav}
-::view-transition-group(mainnav){animation:none}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+body{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+body.pgout{opacity:0;transition:opacity .18s ease}
+html.qn .rv{transition-duration:.45s!important;transition-delay:0s!important}
+html.qn *{animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}
 </style>
 
 </body>
